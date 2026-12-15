@@ -314,6 +314,38 @@ footer>a:last-child{font-weight:700}
   .name-band .ribbon-track{font-size:54px}
 }
 @media(max-width:360px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep the contact heading and its moving decoration comfortably in frame. */
+.contact-section{padding:clamp(48px,6vw,94px) clamp(18px,5vw,72px);min-height:0}
+.contact-content{position:relative;z-index:1;max-width:850px;margin:0 auto}
+.contact-section .contact-content h2{font-size:clamp(32px,7.5vw,94px);line-height:1.13;letter-spacing:-.012em;margin:0 auto;padding:5px 0}
+.contact-content h2 em{display:inline-block;padding-bottom:.06em}
+.contact-section .contact-content p{max-width:570px;line-height:1.5;margin:15px auto 22px}
+.contact-content .button{min-height:46px}
+.contact-lines{inset:0;width:100%;height:100%;opacity:.23;animation:none;transform:none}
+.contact-lines g{animation:contact-current 9s ease-in-out infinite alternate}
+@keyframes contact-current{from{transform:translateY(0)}to{transform:translateY(8px)}}
+.contact-flower{z-index:0;right:4%;bottom:9%;font-size:clamp(24px,3.5vw,50px)}
+@media(max-width:640px){
+  .contact-section{padding:40px 18px 48px}
+  .contact-section .contact-content h2{font-size:clamp(32px,8vw,48px);line-height:1.15}
+  .contact-section .contact-content p{font-size:15px;margin:12px auto 18px}
+  .contact-flower{right:12px;bottom:10px;font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.contact-lines g{animation:none!important}}
+
+/* Header dots travel from right to left in a seamless sequence. */
+.ruler{
+  height:12px;
+  background-image:radial-gradient(circle at 6px 3px,#c4ff00d9 1.4px,transparent 1.7px);
+  background-size:12px 8px;
+  background-repeat:repeat-x;
+  mask-image:linear-gradient(to bottom,#000 15%,transparent 100%);
+  animation:ruler-flow 3s linear infinite;
+  pointer-events:none;
+}
+@keyframes ruler-flow{from{background-position:0 0}to{background-position:-120px 0}}
+@media(prefers-reduced-motion:reduce){.ruler{animation:none!important}}
 @media(prefers-reduced-motion:reduce){
   .water-layer,.water-ripples,.sticker,.hero-pointer,.ribbon-track,.name-band .ribbon-track,.service-shape,.contact-lines,.dashed-line,.contact-flower{animation:none!important;will-change:auto}
   .moving-ribbon .ribbon-track>span:not(:first-child){display:none}
