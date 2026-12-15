@@ -94,6 +94,13 @@ function setWaterMotion(enabled) {
     anim.setAttribute('keySplines','.42 0 .58 1;.42 0 .58 1');
     path.append(anim);
   });
+  document.querySelectorAll('.edge-wave').forEach((path,i) => {
+    const start = 'M0 29 C240 55 440 4 720 25 S1200 49 1440 17 L1440 60 H0Z';
+    const end = 'M0 20 C240 4 440 55 720 32 S1200 3 1440 28 L1440 60 H0Z';
+    const anim = document.createElementNS('http://www.w3.org/2000/svg','animate');
+    for (const [key,value] of Object.entries({class:'water-morph',attributeName:'d',values:start+';'+end+';'+start,dur:(i ? 9 : 12)+'s',repeatCount:'indefinite',calcMode:'spline',keyTimes:'0;0.5;1',keySplines:'.42 0 .58 1;.42 0 .58 1'})) anim.setAttribute(key,value);
+    path.append(anim);
+  });
 }
 setWaterMotion(motionOK);
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>setWaterMotion(!e.matches));

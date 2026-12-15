@@ -276,11 +276,17 @@ footer>a:last-child{font-weight:700}
 .service-card:nth-child(3n) .service-shape{animation-delay:-3s;animation-duration:4.5s}
 @keyframes shape-float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-7px) rotate(14deg)}}
 .service-card:hover .service-shape,.service-card[open] .service-shape{animation-play-state:paused;scale:1.08}
+.wave-divider{height:clamp(20px,3.2vw,52px);overflow:hidden;line-height:0}
+.wave-divider svg{display:block;width:100%;height:100%}
+.hero-divider{background:#5145ff;margin-top:-1px}
+.hero-divider .edge-wave{fill:#c4ff00}
+.contact-divider{background:#251c93;margin-bottom:-1px}
+.contact-divider .edge-wave{fill:#5145ff}
 .contact-section{position:relative;isolation:isolate;overflow:hidden}
 .contact-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;color:#d5ccff;opacity:.36;pointer-events:none;animation:line-drift 8s ease-in-out infinite alternate}
 .dashed-line{animation:dash-flow 10s linear infinite}
 @keyframes line-drift{from{transform:translateX(-3%) scale(1.08)}to{transform:translateX(3%) scale(1.12)}}
-@keyframes dash-flow{to{stroke-dashoffset:-210}}
+@keyframes dash-flow{to{stroke-dashoffset:210}}
 .contact-flower{position:absolute;right:5%;bottom:12%;color:var(--orange);font-size:clamp(30px,5vw,68px);animation:shape-float 4s ease-in-out infinite;pointer-events:none}
 @media(prefers-reduced-motion:reduce){
   .water-layer,.water-ripples,.sticker,.hero-pointer,.ribbon-track,.name-band .ribbon-track,.service-shape,.contact-lines,.dashed-line,.contact-flower{animation:none!important;will-change:auto}
