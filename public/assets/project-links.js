@@ -5,6 +5,9 @@ const projectDestinations = new Map([
   }],
   ['https://www.behance.net/gallery/258849165/FloorPulse-Every-breakdown-in-rupees', {
     name: 'FloorPulse', live: 'https://floorpulseweb.vercel.app/#home'
+  }],
+  ['https://www.behance.net/gallery/259922215/Amazonin-Redesigned-A-calmer-way-to-shop', {
+    name: 'Amazon.in Redesigned', live: 'https://ecommercev1-redesign-concept.vercel.app/'
   }]
 ]);
 
