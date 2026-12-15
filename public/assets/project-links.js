@@ -7,7 +7,7 @@ const projectDestinations = new Map([
     name: 'FloorPulse', live: 'https://floorpulseweb.vercel.app/#home'
   }],
   ['https://www.behance.net/gallery/259922215/Amazonin-Redesigned-A-calmer-way-to-shop', {
-    name: 'Amazon.in Redesigned', live: 'https://ecommercev1-redesign-concept.vercel.app/'
+    name: 'Amazon.in Redesign', live: 'https://ecommerceredesign.vercel.app/'
   }]
 ]);
 
@@ -21,8 +21,8 @@ projectDialog.innerHTML = `
     <h2 id="project-dialog-title"></h2>
     <p>Choose where you’d like to go.</p>
     <div class="project-dialog-actions">
-      <a class="project-dialog-live" target="_blank" rel="noopener noreferrer">Visit live website ↗</a>
-      <a class="project-dialog-behance" target="_blank" rel="noopener noreferrer">View on Behance ↗</a>
+      <a class="project-dialog-live" target="_blank" rel="noopener noreferrer">View live website ↗</a>
+      <a class="project-dialog-behance" target="_blank" rel="noopener noreferrer">View Behance case study ↗</a>
     </div>
   </div>`;
 document.body.append(projectDialog);
