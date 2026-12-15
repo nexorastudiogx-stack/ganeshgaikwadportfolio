@@ -2,8 +2,7 @@
 const profile = { email: 'gaikwadganesh0607@gmail.com', behance: 'https://www.behance.net/ganeshgaikwad50' };
 
 const projects = [
-  { name:'Vihanya Industrial Solutions', title:'Vihanya Industrial Solutions', category:'Industrial safety website', type:'Web design · Development', image:'vihanya.webp', url:'https://vihanyaindustrialsolutions.app/', live:true, bg:'#c4ff00', accent:'#83c900', ink:'#17114d' },
-  { name:'Panduranga Jewellery Works', title:'Panduranga', category:'Jewellery business website', type:'Web design · Development', image:'panduranga.webp', url:'https://www.behance.net/gallery/256025957/Panduranga-Jwellery-Works-a-website-for-a-jewelry-shop', live:true, bg:'#5145ff', accent:'#897bff', ink:'#ffffff' },
+  { name:'Garantien — A Warranty Tracker App', title:'Garantien', category:'Warranty & AMC tracker app', type:'Product design · UI/UX', image:'garantien.jpg', url:'https://www.behance.net/gallery/253901699/Garantien-A-Warranty-Tracker-App', bg:'#cbd8ed', accent:'#7898c5', ink:'#17114d' },
   { name:'FloorPulse', title:'FloorPulse', category:'Financial intelligence platform', type:'Product design · Analytics', image:'floorpulse.webp', url:'https://www.behance.net/gallery/258849165/FloorPulse-Every-breakdown-in-rupees', bg:'#78d9ef', accent:'#36b9d8', ink:'#17114d' },
   { name:'Vasool', title:'Vasool', category:'B2B collections app', type:'B2B · UX case study', image:'vasool.webp', url:'https://www.behance.net/gallery/258633099/Vasool-B2B-Collections-App-UX-Case-Study', bg:'#ff73c9', accent:'#ff4da9', ink:'#17114d' },
   { name:'Amazon.in Redesigned', title:'Amazon.in', category:'E-commerce redesign', type:'E-commerce · UI/UX', image:'amazonin.webp', url:'https://www.behance.net/gallery/259922215/Amazonin-Redesigned-A-calmer-way-to-shop', bg:'#ff5737', accent:'#ff8a45', ink:'#17114d' }
