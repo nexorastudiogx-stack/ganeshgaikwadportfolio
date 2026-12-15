@@ -47,14 +47,14 @@ for (const [i,p] of projects.entries()) {
       projectDialog.querySelector('.project-dialog-live').href = p.liveUrl;
       projectDialog.querySelector('.project-dialog-live').textContent = p.name.startsWith('Bazario') ? 'View live website ↗' : 'Visit live website ↗';
       projectDialog.querySelector('.project-dialog-case').href = p.url;
-      projectDialog.querySelector('.project-dialog-case').style.display = p.name.startsWith('Bazario') ? 'none' : '';
+      projectDialog.querySelector('.project-dialog-case').style.display = '';
       projectDialog.showModal();
     });
   }
   card.style.setProperty('--card-bg',p.bg);
   card.style.setProperty('--card-ink',p.ink);
   const number = String(i+1).padStart(2,'0');
-  card.innerHTML = '<div class="project-top"><strong>'+number+'</strong><span class="project-dash"></span><span>'+p.category+'</span>'+(p.liveUrl?(p.name.startsWith('Bazario')?'<span class="live-badge">Live website</span>':'<span class="live-badge">Live + case study</span>'):p.live?'<span class="live-badge">● Live project</span>':'')+'<span class="project-arrow" aria-hidden="true">↗</span></div><div class="project-visual"></div><div class="project-meta"><h3>'+p.title+'</h3><p>'+p.type+'</p></div>';
+  card.innerHTML = '<div class="project-top"><strong>'+number+'</strong><span class="project-dash"></span><span>'+p.category+'</span>'+(p.liveUrl?(p.name.startsWith('Bazario')?'<span class="live-badge">Live + case study</span>':'<span class="live-badge">Live + case study</span>'):p.live?'<span class="live-badge">● Live project</span>':'')+'<span class="project-arrow" aria-hidden="true">↗</span></div><div class="project-visual"></div><div class="project-meta"><h3>'+p.title+'</h3><p>'+p.type+'</p></div>';
   const visual = card.querySelector('.project-visual');
   const art = document.createElement('div');
   art.className = 'project-art';
