@@ -5,7 +5,7 @@ const projects = [
   { name:'Garantien — A Warranty Tracker App', title:'Garantien', category:'Warranty & AMC tracker app', type:'Product design · UI/UX', image:'garantien.jpg', url:'https://www.behance.net/gallery/253901699/Garantien-A-Warranty-Tracker-App', bg:'#cbd8ed', accent:'#7898c5', ink:'#17114d' },
   { name:'FloorPulse', title:'FloorPulse', category:'Financial intelligence platform', type:'Product design · Analytics', image:'floorpulse.webp', url:'https://www.behance.net/gallery/258849165/FloorPulse-Every-breakdown-in-rupees', bg:'#78d9ef', accent:'#36b9d8', ink:'#17114d' },
   { name:'Vasool', title:'Vasool', category:'B2B collections app', type:'B2B · UX case study', image:'vasool.webp', url:'https://www.behance.net/gallery/258633099/Vasool-B2B-Collections-App-UX-Case-Study', bg:'#ff73c9', accent:'#ff4da9', ink:'#17114d' },
-  { name:'Amazon.in Redesigned', title:'Amazon.in', category:'E-commerce redesign', type:'E-commerce · UI/UX', image:'amazonin.webp', url:'https://www.behance.net/gallery/259922215/Amazonin-Redesigned-A-calmer-way-to-shop', bg:'#ff5737', accent:'#ff8a45', ink:'#17114d' }
+  { name:'Bazario — E-commerce redesign', title:'Bazario', category:'E-commerce redesign', type:'E-commerce · UI/UX', image:'amazonin.webp', liveUrl:'https://ecommerceredesign.vercel.app/', url:'https://www.behance.net/gallery/259922215/Amazonin-Redesigned-A-calmer-way-to-shop', bg:'#ff5737', accent:'#ff8a45', ink:'#17114d' }
 ];
 const skills = [
   ['✎','Design tools',['Figma','Canva','Framer','Adobe Express','Photoshop','Illustrator','InDesign']],
@@ -23,16 +23,36 @@ const services = [
   ['Design Systems','Reusable components and guidelines for consistent products.',['Components','Design tokens','Variants','Documentation'],'#ffd322','spark']
 ];
 
+// Projects with a live site and a case study offer both destinations.
+const projectDialog = document.createElement('dialog');
+projectDialog.className = 'project-dialog';
+projectDialog.setAttribute('aria-labelledby', 'project-dialog-title');
+projectDialog.innerHTML = '<button class="project-dialog-close" type="button" aria-label="Close">×</button><p class="project-dialog-label">PROJECT LINKS</p><h2 id="project-dialog-title"></h2><p>Choose where you want to explore.</p><div class="project-dialog-actions"><a class="project-dialog-live" target="_blank" rel="noopener noreferrer">Visit live website ↗</a><a class="project-dialog-case" target="_blank" rel="noopener noreferrer">View Behance case study ↗</a></div>';
+document.body.append(projectDialog);
+projectDialog.querySelector('.project-dialog-close').addEventListener('click', () => projectDialog.close());
+projectDialog.addEventListener('click', event => { if (event.target === projectDialog || event.target.closest('.project-dialog-actions a')) projectDialog.close(); });
+
 const projectGrid = document.querySelector('#project-grid');
 for (const [i,p] of projects.entries()) {
   const card = document.createElement('a');
   card.className = 'project-card';
-  card.href = p.url; card.target = '_blank'; card.rel = 'noopener noreferrer';
-  card.setAttribute('aria-label', p.name + (p.live ? ' — live project' : ' — case study'));
+  card.href = p.liveUrl || p.url; card.target = '_blank'; card.rel = 'noopener noreferrer';
+  card.setAttribute('aria-label', p.name + (p.liveUrl ? ' — choose project link' : p.live ? ' — live project' : ' — case study'));
+  if (p.liveUrl) {
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      projectDialog.querySelector('#project-dialog-title').textContent = p.title;
+      projectDialog.querySelector('.project-dialog-live').href = p.liveUrl;
+      projectDialog.querySelector('.project-dialog-case').href = p.url;
+      projectDialog.showModal();
+    });
+  }
   card.style.setProperty('--card-bg',p.bg);
   card.style.setProperty('--card-ink',p.ink);
   const number = String(i+1).padStart(2,'0');
-  card.innerHTML = '<div class="project-top"><strong>'+number+'</strong><span class="project-dash"></span><span>'+p.category+'</span>'+(p.live?'<span class="live-badge">● Live project</span>':'')+'<span class="project-arrow" aria-hidden="true">↗</span></div><div class="project-visual"></div><div class="project-meta"><h3>'+p.title+'</h3><p>'+p.type+'</p></div>';
+  card.innerHTML = '<div class="project-top"><strong>'+number+'</strong><span class="project-dash"></span><span>'+p.category+'</span>'+(p.liveUrl?'<span class="live-badge">Live + case study</span>':p.live?'<span class="live-badge">● Live project</span>':'')+'<span class="project-arrow" aria-hidden="true">↗</span></div><div class="project-visual"></div><div class="project-meta"><h3>'+p.title+'</h3><p>'+p.type+'</p></div>';
   const visual = card.querySelector('.project-visual');
   const art = document.createElement('div');
   art.className = 'project-art';
