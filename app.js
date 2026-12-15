@@ -66,6 +66,37 @@ document.querySelector('#service-list').innerHTML = services.map(([title,descrip
 ).join('');
 
 const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Repeat the ribbons so the moving text also fills very wide screens.
+document.querySelectorAll('.ribbon-track').forEach(track => {
+  const first = track.firstElementChild;
+  while (track.children.length < 4) track.append(first.cloneNode(true));
+});
+
+// Animate the curves themselves to give the blue surface a slow, liquid motion.
+const waterCurves = [
+  ['.water-layer-a', 'M-300 175 C-80 10 105 310 340 175 S700 20 930 155 S1280 315 1740 100 L1740 850 H-300Z', 'M-300 120 C-80 110 105 210 340 195 S700 90 930 120 S1280 245 1740 150 L1740 850 H-300Z'],
+  ['.water-layer-b', 'M-300 380 C-40 200 130 490 395 330 S755 230 980 360 S1330 475 1740 270 L1740 850 H-300Z', 'M-300 320 C-40 300 130 390 395 370 S755 160 980 315 S1330 405 1740 340 L1740 850 H-300Z']
+];
+function setWaterMotion(enabled) {
+  document.querySelectorAll('.water-morph').forEach(el => el.remove());
+  if (!enabled) return;
+  waterCurves.forEach(([selector,start,end],i) => {
+    const path = document.querySelector(selector);
+    if (!path) return;
+    const anim = document.createElementNS('http://www.w3.org/2000/svg','animate');
+    anim.setAttribute('class','water-morph');
+    anim.setAttribute('attributeName','d');
+    anim.setAttribute('values',start+';'+end+';'+start);
+    anim.setAttribute('dur',(i ? 11 : 16)+'s');
+    anim.setAttribute('repeatCount','indefinite');
+    anim.setAttribute('calcMode','spline');
+    anim.setAttribute('keyTimes','0;0.5;1');
+    anim.setAttribute('keySplines','.42 0 .58 1;.42 0 .58 1');
+    path.append(anim);
+  });
+}
+setWaterMotion(motionOK);
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>setWaterMotion(!e.matches));
 if (motionOK && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {

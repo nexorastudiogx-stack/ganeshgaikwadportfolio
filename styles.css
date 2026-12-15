@@ -245,3 +245,44 @@ footer>a:last-child{font-weight:700}
 }
 @media(max-width:360px){.service-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.project-card.in-view,.service-card.in-view{animation:none}}
+
+/* Flowing light, moving type and floating decorations */
+.hero{isolation:isolate;background-color:#5145ff}
+.hero .water-scene{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 22% 25%,#7683ff66,transparent 48%),radial-gradient(ellipse at 80% 72%,#2721c766,transparent 48%)}
+.water-art{width:100%;height:100%;display:block;overflow:visible}
+.water-layer,.water-ripples{transform-box:fill-box;transform-origin:center;will-change:transform}
+.water-layer-a{animation:water-drift 13s ease-in-out infinite alternate}
+.water-layer-b{animation:water-drift 9s ease-in-out infinite alternate-reverse}
+.water-ripples{animation:ripple-drift 8s ease-in-out infinite alternate;opacity:.75}
+@keyframes water-drift{0%{transform:translate(-4%,-3%) scale(1.06,1.05)}50%{transform:translate(1%,2%) scale(1.1,1.02)}100%{transform:translate(5%,-1%) scale(1.06,1.09)}}
+@keyframes ripple-drift{0%{transform:translate(-3%,0) scale(1.04);opacity:.35}50%{opacity:.85}100%{transform:translate(4%,5%) scale(1.08);opacity:.45}}
+.hero-foot{position:relative}
+.sticker{will-change:transform;animation:float-sticker 4.5s ease-in-out infinite}
+.sticker.tag{animation-delay:-1.6s;animation-duration:5.2s}
+.sticker.circle{animation-delay:-2.7s;animation-duration:4s}
+@keyframes float-sticker{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:5deg}}
+.hero-pointer{animation:pointer-float 3.5s ease-in-out infinite}
+@keyframes pointer-float{0%,100%{translate:0 0}50%{translate:6px -8px}}
+.moving-ribbon{overflow:hidden;white-space:nowrap;position:relative;user-select:none}
+.ribbon-track,.name-band .ribbon-track{display:flex;width:max-content;animation:ribbon-left 24s linear infinite}
+.ribbon-track>span{display:block;flex:none;padding-right:.35em}
+@keyframes ribbon-left{from{transform:translateX(-25%)}to{transform:translateX(0)}}
+.hero-ribbon{background:var(--lime);color:var(--ink);padding:9px 0;border-block:1px solid var(--ink);font:400 clamp(22px,2.5vw,38px)/1 Anton,Impact,sans-serif}
+.service-ribbon{margin:0 0 25px;padding:9px 0;background:#c4ff00;color:#17114d;font:400 clamp(20px,2.2vw,34px)/1 Anton,Impact,sans-serif;transform:rotate(-1deg);border-block:1px solid #17114d}
+.service-ribbon .ribbon-track,.name-band .ribbon-track{animation-direction:reverse;animation-duration:28s}
+.name-band .ribbon-track{font:400 clamp(48px,8vw,110px)/1 Anton,Impact,sans-serif}
+.service-shape{animation:shape-float 5s ease-in-out infinite;will-change:transform}
+.service-card:nth-child(2n) .service-shape{animation-delay:-2s;animation-duration:6s}
+.service-card:nth-child(3n) .service-shape{animation-delay:-3s;animation-duration:4.5s}
+@keyframes shape-float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-7px) rotate(14deg)}}
+.service-card:hover .service-shape,.service-card[open] .service-shape{animation-play-state:paused;scale:1.08}
+.contact-section{position:relative;isolation:isolate;overflow:hidden}
+.contact-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;color:#d5ccff;opacity:.36;pointer-events:none;animation:line-drift 8s ease-in-out infinite alternate}
+.dashed-line{animation:dash-flow 10s linear infinite}
+@keyframes line-drift{from{transform:translateX(-3%) scale(1.08)}to{transform:translateX(3%) scale(1.12)}}
+@keyframes dash-flow{to{stroke-dashoffset:-210}}
+.contact-flower{position:absolute;right:5%;bottom:12%;color:var(--orange);font-size:clamp(30px,5vw,68px);animation:shape-float 4s ease-in-out infinite;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .water-layer,.water-ripples,.sticker,.hero-pointer,.ribbon-track,.name-band .ribbon-track,.service-shape,.contact-lines,.dashed-line,.contact-flower{animation:none!important;will-change:auto}
+  .moving-ribbon .ribbon-track>span:not(:first-child){display:none}
+}

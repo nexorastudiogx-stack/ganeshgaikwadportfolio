@@ -23,6 +23,22 @@
   </header>
   <main id="main">
     <section id="home" class="hero grid-bg">
+      <div class="water-scene" aria-hidden="true">
+        <svg class="water-art" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="water-light" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8ca9ff" stop-opacity=".48"/><stop offset=".48" stop-color="#6154ff" stop-opacity=".08"/><stop offset="1" stop-color="#191780" stop-opacity=".48"/></linearGradient>
+            <linearGradient id="water-shine" x1="0" x2="1"><stop stop-color="#a3baff" stop-opacity=".04"/><stop offset=".5" stop-color="#c5bcff" stop-opacity=".46"/><stop offset="1" stop-color="#a3baff" stop-opacity=".04"/></linearGradient>
+          </defs>
+          <path class="water-layer water-layer-a" fill="url(#water-light)" d="M-300 175 C-80 10 105 310 340 175 S700 20 930 155 S1280 315 1740 100 L1740 850 H-300Z"/>
+          <path class="water-layer water-layer-b" fill="#7770ff" fill-opacity=".19" d="M-300 380 C-40 200 130 490 395 330 S755 230 980 360 S1330 475 1740 270 L1740 850 H-300Z"/>
+          <g class="water-ripples" fill="none" stroke="url(#water-shine)" stroke-width="2">
+            <path d="M-260 290 C-10 140 120 400 365 260 S710 120 960 250 S1300 395 1700 175"/>
+            <path d="M-260 310 C-10 160 120 420 365 280 S710 140 960 270 S1300 415 1700 195"/>
+            <path d="M-260 330 C-10 180 120 440 365 300 S710 160 960 290 S1300 435 1700 215"/>
+            <path d="M-260 350 C-10 200 120 460 365 320 S710 180 960 310 S1300 455 1700 235"/>
+          </g>
+        </svg>
+      </div>
       <div class="ruler" aria-hidden="true"></div>
       <div class="hero-frame">
         <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
@@ -44,6 +60,7 @@
       </div>
       <div class="hero-foot"><span>✳ Independent creative</span><a href="#work">Scroll to explore ↓</a></div>
     </section>
+    <div class="moving-ribbon hero-ribbon" aria-hidden="true"><div class="ribbon-track"><span>UI / UX DESIGN ✳ PRODUCT DESIGN ✳ WEB DEVELOPMENT ✳ GRAPHIC DESIGN ✳ </span><span>UI / UX DESIGN ✳ PRODUCT DESIGN ✳ WEB DEVELOPMENT ✳ GRAPHIC DESIGN ✳ </span></div></div>
     <section id="work" class="section work-section">
       <div class="section-heading"><div><p class="eyebrow">✦ SELECTED WORK</p><h2>Selected projects</h2></div><div class="heading-aside"><p>A selection of digital products, websites and UX case studies.</p><a class="small-cta" href="https://www.behance.net/ganeshgaikwad50" target="_blank" rel="noopener noreferrer">View all work <span>↗</span></a></div></div>
       <div class="project-grid" id="project-grid"></div>
@@ -59,6 +76,7 @@
     </section>
     <section id="services" class="section services-section">
       <div class="service-heading"><p class="eyebrow">✦ EXPERTISE</p><h2>What I do</h2></div>
+      <div class="moving-ribbon service-ribbon" aria-hidden="true"><div class="ribbon-track"><span>✿ BRAND IDENTITY ✦ DIGITAL DESIGN ✿ PRODUCT DESIGN ✦ WEB DESIGN ✿ UX RESEARCH ✦ DESIGN SYSTEMS </span><span>✿ BRAND IDENTITY ✦ DIGITAL DESIGN ✿ PRODUCT DESIGN ✦ WEB DESIGN ✿ UX RESEARCH ✦ DESIGN SYSTEMS </span></div></div>
       <div id="service-list" class="service-list"></div>
       <a class="skills-link" href="#skills">Explore my skills & tools ↓</a>
     </section>
@@ -75,11 +93,13 @@
       </div>
     </section>
     <section id="contact" class="contact-section grid-bg">
+      <svg class="contact-lines" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M-180 360 C130 -100 300 400 590 60 S1040 440 1600 -20"/><path class="dashed-line" d="M-180 310 C130 -150 300 350 590 10 S1040 390 1600 -70" stroke-dasharray="5 16"/><path d="M-180 410 C130 -50 300 450 590 110 S1040 490 1600 30"/></g></svg>
+      <span class="contact-flower" aria-hidden="true">✿</span>
       <p class="eyebrow">06 / GET IN TOUCH</p><h2>Have a good idea?<br><em>Let’s make it great.</em></h2>
       <p>Have a project in mind? Let’s talk design, products and the web.</p>
       <a id="contact-link" class="button lime" href="https://www.behance.net/gallery/258849165/FloorPulse-Every-breakdown-in-rupees" target="_blank" rel="noopener noreferrer">Explore my Behance work ↗</a>
     </section>
-    <div class="name-band" aria-hidden="true"><div>GANESH GAIKWAD ✳ GANESH GAIKWAD ✳ GANESH GAIKWAD ✳ GANESH GAIKWAD ✳</div></div>
+    <div class="name-band moving-ribbon" aria-hidden="true"><div class="ribbon-track"><span>GANESH GAIKWAD ✳ GANESH GAIKWAD ✿ GANESH GAIKWAD ✷ </span><span>GANESH GAIKWAD ✳ GANESH GAIKWAD ✿ GANESH GAIKWAD ✷ </span></div></div>
   </main>
   <footer><a class="brand" href="#home"><span class="brand-mark">✳</span>GANESH</a><span>© <span id="year"></span> Ganesh Gaikwad</span><a href="#home">Back to top ↑</a></footer>
   <script defer src="./app.js"></script>
