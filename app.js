@@ -1,8 +1,8 @@
 // Update these fields when you have a public contact email or profile URL.
-const profile = { email: '', behance: 'https://www.behance.net/ganeshgaikwad50' };
+const profile = { email: 'gaikwadganesh0607@gmail.com', behance: 'https://www.behance.net/ganeshgaikwad50' };
 
 const projects = [
-  { name:'Vihanya Industrial Solutions', title:'Vihanya', category:'Industrial safety website', type:'Web design · Development', image:'vihanya.webp', url:'https://vihanyaindustrialsolutions.app/', live:true, bg:'#c4ff00', accent:'#83c900', ink:'#17114d' },
+  { name:'Vihanya Industrial Solutions', title:'Vihanya Industrial Solutions', category:'Industrial safety website', type:'Web design · Development', image:'vihanya.webp', url:'https://vihanyaindustrialsolutions.app/', live:true, bg:'#c4ff00', accent:'#83c900', ink:'#17114d' },
   { name:'Panduranga Jewellery Works', title:'Panduranga', category:'Jewellery business website', type:'Web design · Development', image:'panduranga.webp', url:'https://www.behance.net/gallery/256025957/Panduranga-Jwellery-Works-a-website-for-a-jewelry-shop', live:true, bg:'#5145ff', accent:'#897bff', ink:'#ffffff' },
   { name:'FloorPulse', title:'FloorPulse', category:'Financial intelligence platform', type:'Product design · Analytics', image:'floorpulse.webp', url:'https://www.behance.net/gallery/258849165/FloorPulse-Every-breakdown-in-rupees', bg:'#78d9ef', accent:'#36b9d8', ink:'#17114d' },
   { name:'Vasool', title:'Vasool', category:'B2B collections app', type:'B2B · UX case study', image:'vasool.webp', url:'https://www.behance.net/gallery/258633099/Vasool-B2B-Collections-App-UX-Case-Study', bg:'#ff73c9', accent:'#ff4da9', ink:'#17114d' },
