@@ -5,7 +5,7 @@ const projects = [
   { name:'Garantien — A Warranty Tracker App', title:'Garantien', category:'Warranty & AMC tracker app', type:'Product design · UI/UX', image:'garantien.jpg', url:'https://www.behance.net/gallery/253901699/Garantien-A-Warranty-Tracker-App', bg:'#cbd8ed', accent:'#7898c5', ink:'#17114d' },
   { name:'FloorPulse', title:'FloorPulse', category:'Financial intelligence platform', type:'Product design · Analytics', image:'floorpulse.webp', url:'https://www.behance.net/gallery/258849165/FloorPulse-Every-breakdown-in-rupees', bg:'#78d9ef', accent:'#36b9d8', ink:'#17114d' },
   { name:'Vasool', title:'Vasool', category:'B2B collections app', type:'B2B · UX case study', image:'vasool.webp', url:'https://www.behance.net/gallery/258633099/Vasool-B2B-Collections-App-UX-Case-Study', bg:'#ff73c9', accent:'#ff4da9', ink:'#17114d' },
-  { name:'Bazario — E-commerce redesign', title:'Bazario', category:'E-commerce redesign', type:'E-commerce · UI/UX', image:'amazonin.webp', liveUrl:'https://ecommerceredesign.vercel.app/', url:'https://www.behance.net/gallery/259922215/Amazonin-Redesigned-A-calmer-way-to-shop', bg:'#ff5737', accent:'#ff8a45', ink:'#17114d' }
+  { name:'Bazario: Amazon Redesign Concept', title:'Bazario: Amazon Redesign Concept', category:'Amazon redesign', type:'E-commerce · UI/UX', image:'amazonin.webp', liveUrl:'https://ecommerceredesign.vercel.app/', url:'https://www.behance.net/gallery/259922215/Amazonin-Redesigned-A-calmer-way-to-shop', bg:'#ff5737', accent:'#ff8a45', ink:'#17114d' }
 ];
 const skills = [
   ['✎','Design tools',['Figma','Canva','Framer','Adobe Express','Photoshop','Illustrator','InDesign']],
@@ -45,6 +45,7 @@ for (const [i,p] of projects.entries()) {
       event.preventDefault();
       projectDialog.querySelector('#project-dialog-title').textContent = p.title;
       projectDialog.querySelector('.project-dialog-live').href = p.liveUrl;
+      projectDialog.querySelector('.project-dialog-live').textContent = p.name.startsWith('Bazario') ? 'View full case study ↗' : 'Visit live website ↗';
       projectDialog.querySelector('.project-dialog-case').href = p.url;
       projectDialog.showModal();
     });
