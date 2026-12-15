@@ -363,3 +363,17 @@ footer>a:last-child{font-weight:700}
   .water-layer,.water-ripples,.sticker,.hero-pointer,.ribbon-track,.name-band .ribbon-track,.service-shape,.contact-lines,.dashed-line,.contact-flower{animation:none!important;will-change:auto}
   .moving-ribbon .ribbon-track>span:not(:first-child){display:none}
 }
+
+
+/* Project destinations */
+.project-dialog{width:min(440px,calc(100% - 32px));max-width:none;border:1px solid #171535;border-radius:24px;padding:28px;background:#f5f1ff;color:#171535;box-shadow:0 20px 65px #17153555}
+.project-dialog::backdrop{background:#17153599;backdrop-filter:blur(4px)}
+.project-dialog-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:1px solid #171535;border-radius:50%;background:transparent;color:#171535;font-size:24px;cursor:pointer}
+.project-dialog-label{font-size:11px;font-weight:800;letter-spacing:.15em;margin:0 0 10px}
+.project-dialog h2{margin:0 0 8px;font-size:clamp(32px,7vw,48px);line-height:1.1}
+.project-dialog-actions{display:grid;gap:10px;margin-top:22px}
+.project-dialog-actions a{display:block;border:1px solid #171535;border-radius:16px;padding:14px 16px;font-weight:700;text-decoration:none}
+.project-dialog-live{background:#c4ff00;color:#171535}
+.project-dialog-case{background:transparent;color:#171535}
+.project-dialog-actions a:hover{box-shadow:0 3px 0 #171535}
+.project-dialog :focus-visible{outline:3px solid #5145ff;outline-offset:3px}
