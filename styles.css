@@ -354,6 +354,10 @@ footer>a:last-child{font-weight:700}
 @keyframes frame-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-32}}
 .dashed-line{stroke-dashoffset:0;animation:dash-flow 4s linear infinite}
 @media(prefers-reduced-motion:reduce){.frame-dashes rect,.dashed-line{animation:none!important}}
+
+.contact-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.contact-actions .button{min-height:46px}
+@media(max-width:420px){.contact-actions{gap:8px}.contact-actions .button{font-size:13px;padding:10px 13px}}
 @media(prefers-reduced-motion:reduce){
   .water-layer,.water-ripples,.sticker,.hero-pointer,.ribbon-track,.name-band .ribbon-track,.service-shape,.contact-lines,.dashed-line,.contact-flower{animation:none!important;will-change:auto}
   .moving-ribbon .ribbon-track>span:not(:first-child){display:none}
