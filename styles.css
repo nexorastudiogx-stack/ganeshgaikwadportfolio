@@ -346,6 +346,14 @@ footer>a:last-child{font-weight:700}
 }
 @keyframes ruler-flow{from{background-position:0 0}to{background-position:-120px 0}}
 @media(prefers-reduced-motion:reduce){.ruler{animation:none!important}}
+
+/* The inner frame travels clockwise, with its top edge moving left to right. */
+.hero-frame{border-color:transparent}
+.frame-dashes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.frame-dashes rect{width:calc(100% - 2px);height:calc(100% - 2px);fill:none;stroke:var(--lime);stroke-width:2;stroke-dasharray:8 8;animation:frame-flow 1.6s linear infinite}
+@keyframes frame-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-32}}
+.dashed-line{stroke-dashoffset:0;animation:dash-flow 4s linear infinite}
+@media(prefers-reduced-motion:reduce){.frame-dashes rect,.dashed-line{animation:none!important}}
 @media(prefers-reduced-motion:reduce){
   .water-layer,.water-ripples,.sticker,.hero-pointer,.ribbon-track,.name-band .ribbon-track,.service-shape,.contact-lines,.dashed-line,.contact-flower{animation:none!important;will-change:auto}
   .moving-ribbon .ribbon-track>span:not(:first-child){display:none}
