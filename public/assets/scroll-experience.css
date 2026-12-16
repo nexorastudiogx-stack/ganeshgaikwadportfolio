@@ -9,7 +9,7 @@ html,body{overscroll-behavior-y:contain}
 .motion-paused,.motion-paused *,.motion-paused *::before,.motion-paused *::after{animation-play-state:paused!important}
 .water-layer,.water-ripples,.service-shape,.sticker{will-change:auto}
 @media(max-width:640px){
- .frame-dashes rect,.dashed-line,.ruler,.contact-lines g{animation:none!important}
+ .contact-lines g{animation:none!important}
  .water-layer,.water-ripples{animation:none!important}
  .sticker,.service-shape{animation-duration:7s}
 }
