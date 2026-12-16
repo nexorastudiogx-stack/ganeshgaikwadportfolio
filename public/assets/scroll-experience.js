@@ -2,18 +2,7 @@
   function init(){
     const hero=document.querySelector('.hero');
     if(!hero) return;
-    const rail=document.createElement('div');
-    rail.className='scroll-stickers'; rail.setAttribute('aria-hidden','true');
-    ['burst','tag','circle'].forEach(function(kind){
-      const original=hero.querySelector('.sticker.'+kind);
-      if(original){const copy=original.cloneNode(true); rail.appendChild(copy);}
-    });
-    document.body.appendChild(rail);
     if('IntersectionObserver' in window){
-      const heroObserver=new IntersectionObserver(function(entries){
-        rail.classList.toggle('is-visible',!entries[0].isIntersecting && entries[0].boundingClientRect.bottom<=0);
-      });
-      heroObserver.observe(hero);
       const motionObserver=new IntersectionObserver(function(entries){
         entries.forEach(function(entry){entry.target.classList.toggle('motion-paused',!entry.isIntersecting);});
       },{rootMargin:'160px 0px'});
