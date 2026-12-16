@@ -27,3 +27,7 @@ html,body{overscroll-behavior-y:contain}
  .ribbon-track,.name-band .ribbon-track{animation-name:ribbon-compact}
 }
 @keyframes ribbon-compact{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+
+/* Static water artwork keeps the original curves visible on every screen. */
+.water-scene .water-art{visibility:visible;opacity:1}
+.water-art .water-layer,.water-art .water-ripples{animation:none!important;transform:none!important;will-change:auto!important}
