@@ -1,5 +1,7 @@
 // Offer both destinations for projects with a live website and a case study.
 const projectDestinations = new Map([
+  ["https://www.behance.net/gallery/260049423/Mahindra-AdrenoX-Redesigning-the-Connected-Cockpit", { name: 'Mahindra AdrenoX+', live: 'https://mahindraux.vercel.app/' }],
+  ["https://www.behance.net/gallery/260053631/AURA-Skin-Lab-Brand-Identity-UXUI", { name: 'AURA Skin Lab', live: 'https://brandidentity-iota.vercel.app/' }],
   ['https://www.behance.net/gallery/258633099/Vasool-B2B-Collections-App-UX-Case-Study', {
     name: 'Vasool', live: 'https://vasoolapp.vercel.app/index.html'
   }],

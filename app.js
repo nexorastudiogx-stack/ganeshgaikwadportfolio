@@ -2,6 +2,8 @@
 const profile = { email: 'gaikwadganesh0607@gmail.com', behance: 'https://www.behance.net/ganeshgaikwad50' };
 
 const projects = [
+  {"name":"Mahindra AdrenoX+ — Connected Cockpit","title":"Mahindra AdrenoX+","category":"Automotive UX redesign","type":"Automotive · UI/UX case study","image":"mahindra-adrenox.webp","url":"https://www.behance.net/gallery/260049423/Mahindra-AdrenoX-Redesigning-the-Connected-Cockpit","bg":"#c9a77d","accent":"#e5b879","ink":"#241a15"},
+  {"name":"AURA Skin Lab","title":"AURA Skin Lab","category":"Skincare brand identity","type":"Brand identity · UI/UX design","image":"aura-skin-lab.webp","url":"https://www.behance.net/gallery/260053631/AURA-Skin-Lab-Brand-Identity-UXUI","bg":"#ff73c9","accent":"#5145ff","ink":"#17114d"},
   { name:'Garantien — A Warranty Tracker App', title:'Garantien', category:'Warranty & AMC tracker app', type:'Product design · UI/UX', image:'garantien.jpg', url:'https://www.behance.net/gallery/253901699/Garantien-A-Warranty-Tracker-App', bg:'#cbd8ed', accent:'#7898c5', ink:'#17114d' },
   { name:'FloorPulse', title:'FloorPulse', category:'Financial intelligence platform', type:'Product design · Analytics', image:'floorpulse.webp', url:'https://www.behance.net/gallery/258849165/FloorPulse-Every-breakdown-in-rupees', bg:'#78d9ef', accent:'#36b9d8', ink:'#17114d' },
   { name:'Vasool', title:'Vasool', category:'B2B collections app', type:'B2B · UX case study', image:'vasool.webp', url:'https://www.behance.net/gallery/258633099/Vasool-B2B-Collections-App-UX-Case-Study', bg:'#ff73c9', accent:'#ff4da9', ink:'#17114d' },
