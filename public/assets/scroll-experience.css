@@ -9,9 +9,41 @@ html,body{overscroll-behavior-y:contain}
 .motion-paused,.motion-paused *,.motion-paused *::before,.motion-paused *::after{animation-play-state:paused!important}
 .water-layer,.water-ripples,.service-shape,.sticker{will-change:auto}
 @media(max-width:640px){
- .contact-lines g{animation:none!important}
- .water-layer,.water-ripples{animation:none!important}
  .sticker,.service-shape{animation-duration:7s}
 }
+
+/* Render the water surfaces as two reusable layers. */
+.water-scene .water-art{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;transform-origin:center;animation:surface-drift 18s ease-in-out infinite alternate;will-change:transform}
+.water-scene .water-art-alt{animation:surface-drift 18s ease-in-out infinite alternate,surface-blend 14s ease-in-out infinite;will-change:transform,opacity}
+.water-art .water-layer,.water-art .water-ripples{animation:none!important;will-change:auto}
+@keyframes surface-drift{from{transform:translate3d(-1.5%,0,0) scale(1.06)}to{transform:translate3d(1.5%,1%,0) scale(1.1)}}
+@keyframes surface-blend{0%,100%{opacity:0}50%{opacity:1}}
+.wave-divider .wave-alternate{animation:wave-blend 10s ease-in-out infinite;pointer-events:none}
+@keyframes wave-blend{0%,100%{opacity:0}50%{opacity:1}}
+.motion-paused .water-art{will-change:auto}
+.ruler{background:none!important;animation:none!important;overflow:hidden}
+.ruler::before{content:"";position:absolute;inset:0 -12px 0 0;background-image:radial-gradient(circle at 6px 3px,#c4ff00d9 1.4px,transparent 1.7px);background-size:12px 8px;animation:ruler-composite 3s linear infinite}
+@keyframes ruler-composite{from{transform:translate3d(0,0,0)}to{transform:translate3d(-12px,0,0)}}
+.contact-lines{animation:line-drift 8s ease-in-out infinite alternate}
+.contact-lines g{animation:none}
+.sticker{animation-name:sticker-composite}
+.sticker.burst{--base-angle:-12deg}
+.sticker.tag{--base-angle:-10deg}
+.sticker.circle{--base-angle:12deg}
+@keyframes sticker-composite{0%,100%{transform:translate3d(0,0,0) rotate(var(--base-angle,0deg))}50%{transform:translate3d(0,-9px,0) rotate(calc(var(--base-angle,0deg) + 5deg))}}
+@media(max-width:640px){
+ .ribbon-track>span:nth-child(n+3){display:none}
+ .ribbon-track,.name-band .ribbon-track{animation-name:ribbon-compact}
+ .feedback-toggle{right:10px;bottom:12px}
+}
+@keyframes ribbon-compact{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.feedback-toggle{position:fixed;right:16px;bottom:16px;z-index:12;display:flex;align-items:center;gap:7px;min-height:42px;padding:0 12px;border:1px solid #ffffff70;border-radius:24px;background:#17114d;color:#f5f1ff;box-shadow:0 3px 12px #17114d30;font:700 12px/1.2 Space,Arial,sans-serif;cursor:pointer}
+.feedback-toggle svg{width:18px;height:18px;flex:none}
+.feedback-toggle[aria-pressed=true]{background:#c4ff00;color:#17114d;border-color:#17114d}
+.feedback-toggle:focus-visible{outline:3px solid #ff73c9;outline-offset:3px}
+.feedback-status{position:fixed;right:16px;bottom:66px;z-index:13;max-width:240px;border-radius:14px;background:#17114d;color:#fff;padding:9px 12px;font:700 12px/1.4 Space,Arial,sans-serif;pointer-events:none;opacity:0;transition:opacity .2s}
+.feedback-status.show{opacity:1}
 @media(prefers-reduced-motion:reduce){
+ .water-scene .water-art,.water-scene .water-art-alt,.wave-divider .wave-alternate,.ruler::before,.contact-lines,.sticker{animation:none!important;will-change:auto!important}
+ .feedback-status{transition:none}
 }
