@@ -97,65 +97,37 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
 })();
 
-/* Optional tactile and audio feedback. Nothing plays during scrolling. */
+/* Click feedback. Scrolling and pointer movement never trigger feedback. */
 (function(){
-  function setup(){
-    const button=document.createElement('button');
-    button.type='button';button.className='feedback-toggle';
-    const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>';
-    button.innerHTML=icon+'<span>Sound off</span>';
-    const status=document.createElement('div');status.className='feedback-status';
-    status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-    document.body.append(button,status);
-    let enabled=false,context=null,lastTap=0,statusTimer=0;
-    try{enabled=localStorage.getItem('portfolio-feedback')==='on';}catch(e){}
-    function render(){
-      button.setAttribute('aria-pressed',String(enabled));
-      button.setAttribute('aria-label',enabled?'Turn sound and haptics off':'Turn sound and haptics on');
-      button.title=enabled?'Sound and haptics on':'Sound and haptics off';
-      button.querySelector('span').textContent=enabled?'Sound on':'Sound off';
-      button.querySelector('.sound-waves').style.opacity=enabled?'1':'.35';
-    }
-    function tap(strong){
-      const now=performance.now();if(now-lastTap<90)return;lastTap=now;
-      try{
-        const Audio=window.AudioContext||window.webkitAudioContext;
-        if(Audio){
-          if(!context) context=new Audio();
-          if(context.state==='suspended') context.resume().catch(function(){});
-          const t=context.currentTime+.005;
-          [0,.035].forEach(function(offset,i){
-            const osc=context.createOscillator(),gain=context.createGain();
-            osc.type='sine';osc.frequency.setValueAtTime(i?980:720,t+offset);
-            osc.frequency.exponentialRampToValueAtTime(i?680:430,t+offset+.025);
-            gain.gain.setValueAtTime(.0001,t+offset);
-            gain.gain.exponentialRampToValueAtTime(strong ? .035 : .022,t+offset+.004);
-            gain.gain.exponentialRampToValueAtTime(.0001,t+offset+.03);
-            osc.connect(gain);gain.connect(context.destination);
-            osc.start(t+offset);osc.stop(t+offset+.032);
-            osc.onended=function(){osc.disconnect();gain.disconnect();};
-          });
-        }
-      }catch(e){}
-      try{if(navigator.vibrate) navigator.vibrate(strong?12:7);}catch(e){}
-    }
-    button.addEventListener('click',function(){
-      enabled=!enabled;render();
-      try{localStorage.setItem('portfolio-feedback',enabled?'on':'off');}catch(e){}
-      if(enabled)tap(true);
-      status.textContent=enabled?'Sound on · Haptics on supported devices':'Sound and haptics off';
-      status.classList.add('show');clearTimeout(statusTimer);
-      statusTimer=setTimeout(function(){status.classList.remove('show');},2100);
-    });
-    document.addEventListener('click',function(event){
-      if(!enabled || button.contains(event.target))return;
-      const target=event.target.closest && event.target.closest('button,a,summary,[role="button"]');
-      if(target)tap(false);
-    },{passive:true});
-    document.addEventListener('visibilitychange',function(){
-      if(document.hidden && context && context.state==='running')context.suspend().catch(function(){});
-    });
-    render();
+  let context=null,lastTap=-Infinity;
+  function tap(){
+    const now=performance.now();if(now-lastTap<90)return;lastTap=now;
+    try{
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(Audio){
+        if(!context) context=new Audio();
+        if(context.state==='suspended') context.resume().catch(function(){});
+        const t=context.currentTime+.005;
+        [0,.035].forEach(function(offset,i){
+          const osc=context.createOscillator(),gain=context.createGain();
+          osc.type='sine';osc.frequency.setValueAtTime(i?980:720,t+offset);
+          osc.frequency.exponentialRampToValueAtTime(i?680:430,t+offset+.025);
+          gain.gain.setValueAtTime(.0001,t+offset);
+          gain.gain.exponentialRampToValueAtTime(.022,t+offset+.004);
+          gain.gain.exponentialRampToValueAtTime(.0001,t+offset+.03);
+          osc.connect(gain);gain.connect(context.destination);
+          osc.start(t+offset);osc.stop(t+offset+.032);
+          osc.onended=function(){osc.disconnect();gain.disconnect();};
+        });
+      }
+    }catch(e){}
+    try{if(navigator.vibrate) navigator.vibrate(7);}catch(e){}
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+  document.addEventListener('click',function(event){
+    const target=event.target.closest && event.target.closest('button,a,summary,[role="button"]');
+    if(target && !target.disabled && target.getAttribute('aria-disabled')!=='true') tap();
+  },{passive:true});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden && context && context.state==='running')context.suspend().catch(function(){});
+  });
 })();
