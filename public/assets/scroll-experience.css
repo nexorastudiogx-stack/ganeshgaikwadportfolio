@@ -12,15 +12,6 @@ html,body{overscroll-behavior-y:contain}
  .sticker,.service-shape{animation-duration:7s}
 }
 
-/* Render the water surfaces as two reusable layers. */
-.water-scene .water-art{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;transform-origin:center;animation:surface-drift 18s ease-in-out infinite alternate;will-change:transform}
-.water-scene .water-art-alt{animation:surface-drift 18s ease-in-out infinite alternate,surface-blend 14s ease-in-out infinite;will-change:transform,opacity}
-.water-art .water-layer,.water-art .water-ripples{animation:none!important;will-change:auto}
-@keyframes surface-drift{from{transform:translate3d(-1.5%,0,0) scale(1.06)}to{transform:translate3d(1.5%,1%,0) scale(1.1)}}
-@keyframes surface-blend{0%,100%{opacity:0}50%{opacity:1}}
-.wave-divider .wave-alternate{animation:wave-blend 10s ease-in-out infinite;pointer-events:none}
-@keyframes wave-blend{0%,100%{opacity:0}50%{opacity:1}}
-.motion-paused .water-art{will-change:auto}
 .ruler{background:none!important;animation:none!important;overflow:hidden}
 .ruler::before{content:"";position:absolute;inset:0 -12px 0 0;background-image:radial-gradient(circle at 6px 3px,#c4ff00d9 1.4px,transparent 1.7px);background-size:12px 8px;animation:ruler-composite 3s linear infinite}
 @keyframes ruler-composite{from{transform:translate3d(0,0,0)}to{transform:translate3d(-12px,0,0)}}
@@ -36,6 +27,3 @@ html,body{overscroll-behavior-y:contain}
  .ribbon-track,.name-band .ribbon-track{animation-name:ribbon-compact}
 }
 @keyframes ribbon-compact{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
-@media(prefers-reduced-motion:reduce){
- .water-scene .water-art,.water-scene .water-art-alt,.wave-divider .wave-alternate,.ruler::before,.contact-lines,.sticker{animation:none!important;will-change:auto!important}
-}
