@@ -31,6 +31,7 @@
     let startX=0,startY=0,tracking=false,distance=0,frame=0;
     function reset(){
       tracking=false;distance=0;
+      document.removeEventListener('touchmove',onMove);
       if(frame) cancelAnimationFrame(frame);
       frame=0;indicator.classList.remove('is-pulling');
     }
@@ -38,12 +39,13 @@
       if(e.touches.length!==1 || window.scrollY>1 || document.querySelector('dialog[open]')) return;
       if(e.target.closest('input,textarea,select,[contenteditable]')) return;
       startX=e.touches[0].clientX;startY=e.touches[0].clientY;tracking=true;distance=0;
+      document.addEventListener('touchmove',onMove,{passive:false});
     },{passive:true});
-    document.addEventListener('touchmove',function(e){
+    function onMove(e){
       if(!tracking || e.touches.length!==1){reset();return;}
       const dx=e.touches[0].clientX-startX,dy=e.touches[0].clientY-startY;
       if(dy<=0 || Math.abs(dx)>Math.max(32,dy*.7) || window.scrollY>1){reset();return;}
-      if(dy>8 && e.cancelable) e.preventDefault();
+      if(dy>0 && e.cancelable) e.preventDefault();
       distance=Math.min(dy,145);
       if(!frame) frame=requestAnimationFrame(function(){
         frame=0; if(!tracking) return;
@@ -51,7 +53,7 @@
         indicator.style.setProperty('--turn',Math.min(distance/85,1)*240+'deg');
         indicator.classList.add('is-pulling');
       });
-    },{passive:false});
+    }
     document.addEventListener('touchend',function(){
       if(!tracking) return;
       const refresh=distance>=85;
