@@ -4,51 +4,19 @@
     if(!hero) return;
     if('IntersectionObserver' in window){
       const motionObserver=new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){entry.target.classList.toggle('motion-paused',!entry.isIntersecting);});
+        entries.forEach(function(entry){
+          const element=entry.target;
+          element.classList.toggle('motion-paused',!entry.isIntersecting);
+          const surfaces=element.matches('.hero') ? element.querySelectorAll('.water-art') :
+            element.matches('.wave-divider') ? element.querySelectorAll('svg') : [];
+          surfaces.forEach(function(svg){
+            const method=entry.isIntersecting?'unpauseAnimations':'pauseAnimations';
+            if(typeof svg[method]==='function') svg[method]();
+          });
+        });
       },{rootMargin:'160px 0px'});
       document.querySelectorAll('.hero,.section,.contact-section,.moving-ribbon,.wave-divider').forEach(function(el){motionObserver.observe(el);});
     }
-    // Keep the original and alternate water shapes static. Blend and move
-    // the rendered layers instead of recalculating SVG paths each frame.
-    function prepareWater(){
-      const surface=document.querySelector('.water-art');
-      if(surface && !document.querySelector('.water-art-alt')){
-        const alternate=surface.cloneNode(true);
-        alternate.classList.add('water-art-alt');
-        alternate.querySelectorAll('animate').forEach(function(animation){
-          const values=(animation.getAttribute('values')||'').split(';');
-          if(values[1] && animation.parentElement) animation.parentElement.setAttribute('d',values[1]);
-          animation.remove();
-        });
-        const ids=new Map();
-        alternate.querySelectorAll('[id]').forEach(function(el){const id=el.id;ids.set(id,id+'-alternate');el.id=id+'-alternate';});
-        alternate.querySelectorAll('*').forEach(function(el){
-          Array.from(el.attributes).forEach(function(attr){
-            let value=attr.value;
-            ids.forEach(function(replacement,id){value=value.split('url(#'+id+')').join('url(#'+replacement+')');});
-            if(value!==attr.value) el.setAttribute(attr.name,value);
-          });
-        });
-        surface.parentNode.appendChild(alternate);
-      }
-      document.querySelectorAll('.water-art animate').forEach(function(el){el.remove();});
-      document.querySelectorAll('.wave-divider svg .edge-wave').forEach(function(path){
-        const animation=path.querySelector('animate');
-        if(animation && !path.parentNode.querySelector('.wave-alternate')){
-          const values=(animation.getAttribute('values')||'').split(';');
-          if(values[1]){
-            const alternate=path.cloneNode(false);
-            alternate.setAttribute('class','wave-alternate');
-            alternate.setAttribute('d',values[1]);
-            alternate.style.fill=getComputedStyle(path).fill;
-            path.parentNode.appendChild(alternate);
-          }
-        }
-        if(animation) animation.remove();
-      });
-    }
-    prepareWater();
-    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',prepareWater);
     document.addEventListener('animationend',function(event){
       if(event.animationName==='card-enter' && event.target.matches('.project-card,.service-card')){
         event.target.classList.remove('in-view');
