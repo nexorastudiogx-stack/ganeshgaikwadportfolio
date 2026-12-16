@@ -7,16 +7,15 @@
         entries.forEach(function(entry){
           const element=entry.target;
           element.classList.toggle('motion-paused',!entry.isIntersecting);
-          const surfaces=element.matches('.hero') ? element.querySelectorAll('.water-art') :
-            element.matches('.wave-divider') ? element.querySelectorAll('svg') : [];
-          surfaces.forEach(function(svg){
-            const method=entry.isIntersecting?'unpauseAnimations':'pauseAnimations';
-            if(typeof svg[method]==='function') svg[method]();
-          });
+
         });
       },{rootMargin:'160px 0px'});
-      document.querySelectorAll('.hero,.section,.contact-section,.moving-ribbon,.wave-divider').forEach(function(el){motionObserver.observe(el);});
+      document.querySelectorAll('.hero,.section,.contact-section,.moving-ribbon').forEach(function(el){motionObserver.observe(el);});
     }
+    // Keep the water artwork static, including with an older cached app.js.
+    function freezeWater(){document.querySelectorAll('.water-art animate,.wave-divider svg animate').forEach(function(el){el.remove();});}
+    freezeWater();
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',freezeWater);
     document.addEventListener('animationend',function(event){
       if(event.animationName==='card-enter' && event.target.matches('.project-card,.service-card')){
         event.target.classList.remove('in-view');
